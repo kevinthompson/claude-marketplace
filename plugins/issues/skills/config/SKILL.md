@@ -23,7 +23,7 @@ The settings, which `set` and `clear` take by these names:
 - `worktreeFolder`: the folder `issues worktree` puts new worktrees under, each at `<worktreeFolder>/<repository>/<branch>`. Without it, `~/.local/share/issues/worktrees`. A branch's existing worktree is reused wherever it is, so changing it moves nothing.
 - `approval`, `onApproval`, `waitForChecks` and `pushAfterMerge` say how an issue's branch is approved and reaches main. Explain them in these words when you ask about them or show them:
   - `approval`: whether the session asks the person to approve the work.
-    - `ask` (the default): the session summarizes its commits and changed files and waits for the person's approval before it merges or opens a pull request.
+    - `ask` (the default): the session summarizes what it completed and waits for the person's approval before it merges or opens a pull request.
     - `auto`: the session merges or opens a pull request as soon as its work is verified.
   - `onApproval`: how the branch reaches main once approved.
     - `merge`: the branch merges into main on this computer.

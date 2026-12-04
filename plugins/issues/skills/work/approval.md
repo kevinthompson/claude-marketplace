@@ -12,9 +12,12 @@ Read this beside `SKILL.md` when `issues setting approval` prints `ask`: the per
    - with `onApproval: merge`, that they can approve it themselves by running `issues merge <issue ID>` or, with the issues panel, with the Merge button in the issue's view; either merges the branch into main, and once main is verified, which this session does when main moved on, marks the issue done and pushes main when `issues setting pushAfterMerge` prints `true`.
 
    Then ask with one AskUserQuestion call. A terminal can show the dialog without your response text, and a `preview` gets only about half its width, cutting off what doesn't fit, so the dialog carries only what the person needs to decide:
-   - a one-line question naming the issue, for example "Approve #12's branch?";
-   - a first option that approves, labeled "Approve", whose `description` is the short sentence from step 4 that says what approving will do, and whose `preview` is a summary of at most about 12 narrow lines: each commit's subject on its own line, without its body, then the changed files from `git diff --compact-summary main...HEAD`, or `git diff --stat=40 main...HEAD` when that is shorter. Add nothing else to the preview, such as follow-ups, review notes or the Merge button, since those belong in the response text;
-   - a second option that declines for now, labeled "Not yet".
+   - a one-line question naming the issue, for example "Approve #12's work?";
+   - a first option that approves, labeled "Approve", whose `description` is the short sentence from step 4 that says what approving will do, and whose `preview` summarizes what was completed in at most about 10 short lines: one plain sentence per outcome, saying what now works or changed for the person, in the order of the issue's acceptance criteria. Leave out commit subjects, file names, diff statistics, follow-ups, review notes and the Merge button: the files are a tab away, and the rest belongs in the response text;
+   - in Herdr, when `$HC_TERMINAL_ID` is set, an option labeled "Browse files", whose `description` is "Opens a tab with this worktree's files, then asks again.";
+   - a last option that declines for now, labeled "Not yet".
+
+   When they answer "Browse files", find the space holding this session's terminal: the space in `herdr-app ls` with a terminal whose `terminal` is `$HC_TERMINAL_ID`. Open Herdr's file browser there with `herdr-app do tab.new --space <space ID> --name "<issue ID> files" --mod files`, which browses the space's folder, then ask again with the same call, without repeating the response text. When opening the tab fails, say so in one line and ask again without the option.
 
 4. **What approving will do.** Read `issues setting onApproval`, `issues setting waitForChecks` and `issues setting pushAfterMerge`, and use this sentence word for word as the approving option's `description`, after anything step 2 says to fix.
 
