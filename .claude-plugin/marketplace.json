@@ -10,12 +10,7 @@
   "plugins": [
     {
       "name": "issues",
-      "source": {
-        "source": "git-subdir",
-        "url": "https://github.com/kevinthompson/herdr-issues.git",
-        "path": "claude-plugin",
-        "ref": "main"
-      },
+      "source": "./plugins/issues",
       "description": "Plan, write and work issues tracked in Linear, in GitHub Issues or in a local Beads database."
     }
   ]
