@@ -7,9 +7,8 @@ argument-hint: [issue IDs, a status, or what to triage]
 Bring the issues named in `$ARGUMENTS`, or picked as below, up to the bar `/issues:create` sets: each one is a self-contained hand-off, scoped to one branch and one pull request, that an agent holding only the issue and the repository could finish and know it had finished. Triage never adds labels to sort issues; the bar is the same for every issue.
 
 1. **Find the tracker** as `/issues:create` step 1 does, with `issues tracker --json`.
-   - **Every tracker**: read an issue with `issues show <id> --json`, which prints the same fields on every tracker, among them its body, its unfinished blockers (`blockedBy`) and the unfinished issues it blocks (`blocks`). Read its comments with the tracker's own tools below. Change its blockers with `issues blockers` (step 8), never with the tracker's own tools.
-   - **Linear**: load `list_issues`, `get_issue`, `save_issue`, `list_issue_statuses`, `list_issue_labels` and the comment tools (`list_comments`, `save_comment` or `create_comment`) with ToolSearch, prefixed `mcp__linear__` or `mcp__claude_ai_Linear__`. Use the team that owns the repository. If the tools aren't available, stop and say so. Read comments with `list_comments`.
-   - **GitHub**: use the GitHub CLI against the repository the setting names: `gh issue list`, `gh issue view <number> --json comments` for comments, and `gh issue comment`, and `issues status` to cancel. GitHub has no priority or Backlog state, so skip the priority and status questions in step 7, and leave the issue open and unassigned.
+   - **Every tracker**: reach it only through the `issues` CLI. Read an issue with `issues show <id> --json`, which prints the same fields on every tracker, among them its body, its unfinished blockers (`blockedBy`), the unfinished issues it blocks (`blocks`) and, for Linear and GitHub, its `comments`. Search the tracker's unfinished issues with `issues search <words>`. Step 8 says which command saves each change.
+   - **GitHub**: GitHub has no priority or Backlog state, so skip the priority and status questions in step 7, and leave the issue open and unassigned.
    - **Beads**: read `beads.md` beside this skill, which covers every Beads command triage uses.
    - Step 3 of `../create/writing.md` is what an issue must contain; this skill doesn't restate it.
 
@@ -25,7 +24,7 @@ Bring the issues named in `$ARGUMENTS`, or picked as below, up to the bar `/issu
 
 4. **Check it against the code.** Read the code its Context names, then:
    - **Already implemented**: search the code for the behavior it asks for, by concept, not only by its wording. If it's there, recommend canceling and say where it lives.
-   - **Duplicates**: search the tracker's other open issues for the same work. If one exists, recommend which to keep and cancel the other with a link to it.
+   - **Duplicates**: search the tracker's other unfinished issues for the same work with `issues search <words>`, trying the words another issue might use for it too. If one exists, recommend which to keep and cancel the other with a link to it.
    - **Stale context**: check that every file, function, command and issue ID it names still exists, and find where moved ones went.
 
    Report what you found in a few sentences before going on.
@@ -46,9 +45,9 @@ Bring the issues named in `$ARGUMENTS`, or picked as below, up to the bar `/issu
    - **Status**: for Linear and Beads, set the status the person chose with `issues status <issue ID> <todo or backlog>`, which saves it through the tracker and tells any issues panel to refresh; skip it when the status doesn't change.
    - **Body**: on every tracker, save the full rewritten body with `issues edit <issue ID> --body-hash <bodyHash> --body-file - <<'EOF'`, the body on standard input in the quoted heredoc rather than in a scratchpad file, passing the `bodyHash` printed by the `issues show <id> --json` the rewrite was based on. It refuses, changing nothing, when the body changed since that read; then read it again, carry what changed into the rewrite, show the person the difference, and save once they approve.
    - **Blockers**: on every tracker, change them with one `issues blockers <issue ID> [--add <blocker ID>]... [--remove <blocker ID>]...`, which records each as a Linear blocking relation, a GitHub issue dependency or a Beads `blocks` dependency, keeps the issue's other relations and tells any issues panel to refresh; skip it when the blockers don't change. It refuses, changing nothing, an ID the tracker can't find or one to remove that doesn't block the issue; fix the ID and run it again.
-   - **Linear**: set the priority the person chose with `save_issue`, without a description. Post comments with the comment tool.
-   - **GitHub**: leave the issue open and unassigned. Post comments with `gh issue comment <number> --body-file - <<'EOF'`, the comment on standard input in the quoted heredoc.
-   - **Beads**: save priority and comments as `beads.md` says.
+   - **Priority**: for Linear and Beads, set the priority the person chose with `issues priority <issue ID> <urgent, high, medium, low or none>`; skip it when the priority doesn't change.
+   - **Comments**: on every tracker, post each with `issues comment <issue ID> --body-file - <<'EOF'`, the comment on standard input in the quoted heredoc.
+   - **GitHub**: leave the issue open and unassigned.
    - **Canceling** (already implemented, duplicate, or the person decides against it): run `issues status <issue ID> canceled` for Linear or GitHub, which closes a GitHub issue as not planned, or close a Beads issue as `beads.md` says, and record why in a comment, with a link to where it lives or the issue it duplicates.
 
 9. **Report** when the queue is done: each issue triaged, with its ID, what changed, its status and priority, any new issues with their links and the assumptions they rest on, and any canceled issues.
