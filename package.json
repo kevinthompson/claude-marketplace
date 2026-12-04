@@ -1,0 +1,17 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "prepare": "simple-git-hooks",
+    "build:issues-cli": "node scripts/build-issues-cli.js",
+    "check:issues-cli": "node scripts/build-issues-cli.js --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "issues-cli": "github:kevinthompson/issues-cli#v1.0.0",
+    "simple-git-hooks": "2.14.0"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "scripts/pre-commit"
+  }
+}

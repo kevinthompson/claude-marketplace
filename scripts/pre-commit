@@ -1,0 +1,10 @@
+#!/bin/bash
+# Git's pre-commit hook, installed by simple-git-hooks through `npm install`'s prepare script.
+#
+# Refuses a commit whose plugins/issues/bin/issues differs from a fresh build of the pinned issues-cli.
+
+set -euo pipefail
+
+[[ -d node_modules ]] || npm ci
+
+npm run --silent check:issues-cli
