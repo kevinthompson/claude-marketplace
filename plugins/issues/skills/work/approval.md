@@ -9,7 +9,7 @@ Read this beside `SKILL.md` when `issues setting approval` prints `ask`: the per
    - It refuses for something outside the branch, such as uncommitted changes in the main checkout or the main checkout on another branch: ask anyway, and start the approving option's `description` with what must be fixed before approving will merge, for example "Fix first: commit or stash main's changes.", so it shows beside the consequence and is never cut off.
 3. Stop and ask for approval. First write the details in your response text, before the dialog:
    - what each commit does, including its body's reasoning, and the review's results and any follow-ups found out of scope;
-   - with `onApproval: merge`, that they can approve it themselves with the Merge button in the issue's view in the issues panel, or by running `issues merge <issue ID>`; either merges the branch into main, and once main is verified, which this session does when main moved on, marks the issue done and pushes main when `issues setting pushAfterMerge` prints `true`.
+   - with `onApproval: merge`, that they can approve it themselves by running `issues merge <issue ID>` or, with the issues panel, with the Merge button in the issue's view; either merges the branch into main, and once main is verified, which this session does when main moved on, marks the issue done and pushes main when `issues setting pushAfterMerge` prints `true`.
 
    Then ask with one AskUserQuestion call. A terminal can show the dialog without your response text, and a `preview` gets only about half its width, cutting off what doesn't fit, so the dialog carries only what the person needs to decide:
    - a one-line question naming the issue, for example "Approve #12's branch?";
