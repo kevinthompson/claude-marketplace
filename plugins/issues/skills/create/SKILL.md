@@ -2,7 +2,7 @@
 name: create
 description: Write issues as self-contained hand-offs, in Linear, in GitHub Issues or in a local Beads database. Use when asked to create, write, file or add issues, tickets or tasks for work that is already settled, for example "create an issue for …", "file a ticket", "add an issue to …" or "write issues for this plan". To plan work into issues through an interview, use /issues:plan.
 argument-hint: <what the work is>
-allowed-tools: Bash(issues context:*), Bash(issues tracker:*), Bash(git worktree list:*)
+allowed-tools: Bash(issues context:*), Bash(issues tracker:*), Bash(issues create:*), Bash(issues show:*), Bash(git worktree list:*)
 ---
 
 Write one issue per distinct piece of work described in `$ARGUMENTS` or the conversation. Settle what the work is with the person, then write and file the issues here, following `writing.md` beside this skill.
