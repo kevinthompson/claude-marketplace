@@ -1,0 +1,22 @@
+{
+  "name": "kevinthompson",
+  "owner": {
+    "name": "Kevin Thompson",
+    "email": "email@kevinthompson.info"
+  },
+  "metadata": {
+    "description": "Claude Code plugins by Kevin Thompson"
+  },
+  "plugins": [
+    {
+      "name": "issues",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/kevinthompson/herdr-issues.git",
+        "path": "claude-plugin",
+        "ref": "main"
+      },
+      "description": "Plan, write and work issues tracked in Linear, in GitHub Issues or in a local Beads database."
+    }
+  ]
+}
