@@ -1,29 +1,34 @@
 # Writing and filing issues
 
-`/issues:create`, `/issues:plan` and `/issues:triage` follow this once the person has settled what the work is. It needs the repository's main checkout (the first path `git worktree list` prints) and what `issues context <words>` printed: the tracker, its labels and the unfinished issues that mention the work's words. Write one issue per distinct piece of work. Each issue is a **hand-off**: an agent holding only that issue and the repository must be able to finish the work and know it is finished.
+`/issues:create`, `/issues:plan` and `/issues:triage` follow this once the person has settled what the work is. It needs the main checkout (the first path `git worktree list` prints) and what `issues context <words>` printed: the tracker, its labels and unfinished issues mentioning the work's words. Write one issue per distinct piece of work. Each issue is a **hand-off**: an agent holding only it and the repository must be able to finish the work and know it is finished.
 
-The person settles what the work is and why; you supply everything findable. Don't ask again about what the conversation already settled. When a choice it didn't settle would change an issue, make the likelier one, write the issue so it says so, and list it as an assumption in the report.
+The person settles what the work is and why; you supply everything findable. Don't re-ask what the conversation settled. When an unsettled choice would change an issue, pick the likelier option, say so in the issue, and list it as an assumption in the report.
 
-1. **Use the tracker.** Reach it only through the `issues` CLI, which works in every tracker with the credentials `issues context` already checked: file every issue with `issues create` (step 4), read issues with `issues show <id> --json` and search them with `issues search <words>`. Then act on the tracker's `kind`:
-   - **`linear`**: The issues go in the tracker's `team`. A project or milestone to file them in is a scope `issues scopes` prints.
-   - **`github`**: The labels `issues context` printed are the repository's.
-   - **`beads`**: `issues create` writes to the main checkout's database, in its `.beads/` folder, from any worktree. Beads keeps its database out of git, so creating issues makes no commit.
-2. **Do the legwork.** Make the reads you still need in as few turns as you can, as parallel tool calls, skipping what the session has already read. Read the repository's guide (its `AGENTS.md` or `CLAUDE.md`) for what it lets an agent check. Read the code the work touches, so Context names real files, functions and earlier decisions. Read the similar issues that might be the same work or related to it, and link related ones by ID; when one already covers the work, don't file a duplicate: report it instead. When the work goes by words `issues context` wasn't given, search for them too with `issues search <words>`, which looks across the whole tracker, triage and backlog included. Take Verification commands from the repository's own Makefile, scripts or README, and check each one exists. Work out which issues must finish first, including others you are creating now.
-3. **Write each issue.** Whatever the destination, an issue is finished when:
-   - every acceptance criterion and Verification step is a check an agent may run or observe under the repository's guide, read in step 2: a test, a command's output, or named behavior in the running program when the guide lets an agent try it;
-   - checks only the person can make, such as trying a change in the running app when the guide forbids the agent from doing so, go in a **Checks for the person** section as a plain list without checkboxes, never among the criteria or Verification, and the section is left out when there are none;
-   - acceptance criteria describe only what this issue's work must achieve: the working session follows the repository's guide, so they don't restate its standing rules (tests passing, linting, comment conventions, version bumps and the like) or repeat Verification's commands, though a criterion may still name such a rule when the issue needs something the guide doesn't already require, such as a specific version bump the guide leaves to judgment;
-   - for a bug, the first acceptance criterion reproduces it: a test or command that fails before the fix and passes after;
-   - Out of scope names the nearby work a reader might wander into;
-   - Context points at the files, functions and helpers the work touches and gives what the code doesn't say: the reason for the work and any constraint behind it; it describes how the code works today only where the reason or a constraint depends on it, since the session reads the code itself and a description goes stale when other work changes that code first;
-   - when issues filed together touch the same code, Context names the sibling issue and which one is merged first, rather than describing code the sibling will change;
-   - each paragraph and list item is one line, never hard-wrapped, since GitHub keeps every line break.
+1. **Use the tracker** only through the `issues` CLI: `issues create` (step 4), `issues show <id> --json` and `issues search <words>`. By the tracker's `kind`:
+   - **`linear`**: file in the tracker's `team`; a project or milestone is a scope from `issues scopes`.
+   - **`github`**: the labels `issues context` printed are the repository's.
+   - **`beads`**: `issues create` writes to the main checkout's `.beads/` database from any worktree; it is outside git, so nothing is committed.
+2. **Do the legwork** in as few turns as you can, as parallel tool calls, skipping what the session already read:
+   - the repository's guide (`AGENTS.md` or `CLAUDE.md`), for what it lets an agent check;
+   - the code the work touches, so Context names real files, functions and earlier decisions;
+   - similar issues: link related ones by ID, and when one already covers the work, report it instead of filing a duplicate. Search other words for the work with `issues search <words>`, which covers triage and backlog too;
+   - Verification commands from the repository's Makefile, scripts or README, checking each exists;
+   - which issues must finish first, including ones you are creating now.
+3. **Write each issue.** It is finished when:
+   - every acceptance criterion and Verification step is something an agent may run or observe under the guide: a test, a command's output, or named behavior in the running program when the guide allows trying it;
+   - checks only the person can make go in a **Checks for the person** section as a plain list without checkboxes, never among criteria or Verification; omit the section when there are none;
+   - criteria state only what this work must achieve. They don't restate the guide's standing rules (tests passing, linting, comments, version bumps) or Verification's commands, unless the issue needs something the guide leaves to judgment, such as a specific version bump;
+   - for a bug, the first criterion reproduces it: a test or command that fails before the fix and passes after;
+   - Out of scope names nearby work a reader might wander into;
+   - Context points at the files, functions and helpers involved and gives what the code doesn't say: why, and any constraint behind it. Describe current behavior only where the reason or a constraint depends on it, since descriptions go stale;
+   - when issues filed together touch the same code, Context names the sibling and which merges first, instead of describing code the sibling will change;
+   - each paragraph and list item is one line, never hard-wrapped, since GitHub keeps line breaks.
 
-   Creative and product content (story, dialog, art, names, copy) comes from the person: record what they gave, and when an issue needs content they haven't given, say in the issue that the person provides it.
+   Creative and product content (story, dialog, art, names, copy) comes from the person: record what they gave, and where content is missing, say the person provides it.
 
-   Scope each issue to exactly one branch and one pull request: the issue is finished when that branch merges into main, whether directly or through its pull request, and nothing of it is left over. Split work that needs more than one branch or pull request, or that has separable outcomes, into several issues joined by blockers. Never write criteria that wait on a later pull request; make that work its own issue and list it as a blocker.
+   Scope each issue to exactly one branch and one pull request: it is finished when that branch merges into main, with nothing left over. Split work needing more branches, or with separable outcomes, into issues joined by blockers; never write criteria that wait on a later pull request.
 
-4. **File each issue**, blockers first so later issues can name them, with one `issues create` call per issue:
+4. **File each issue**, blockers first so later ones can name them, with one call each:
 
    ```
    issues create --json --title <title> --body-file - [--label <name>]... [--assign-me] [--blocked-by <id>]... [--scope <scope>] <<'EOF'
@@ -31,11 +36,11 @@ The person settles what the work is and why; you supply everything findable. Don
    EOF
    ```
 
-   It prints `{ id, url }` (`url` is null in Beads) and creates the issue in the tracker's default status.
-   - **Title and body**: a short imperative title, and a Markdown body on standard input in the quoted heredoc, with the sections **Context**, **Goal**, **Acceptance criteria** (as a checklist), **Out of scope**, **Verification** and, only when there are any, **Checks for the person**.
-   - **Blockers**: one `--blocked-by <id>` for each issue that must finish first, which records it as the tracker's own blocker (a Linear blocking relation, a GitHub issue dependency or a Beads `blocks` dependency), so `issues show` lists it. Don't write "Blocked by" lines in the body.
-   - **Labels**: one `--label <name>` each, only from the labels `issues context` printed (a Linear label in a group is `group > name`); in Beads, only labels the person names. `issues create` refuses an unknown label or blocker and creates nothing, so fix the name or ID and run it again.
-   - **Assignee**: `--assign-me` only when the person or the destination says the issue is theirs; otherwise leave it unassigned. Beads has no assignees.
-   - **Project and milestone** (Linear): `--scope <scope>` files the issue in the project or milestone the person or the destination names, by its ID from `issues scopes`: `project:<project ID>` for a project, `project:<project ID>:<milestone ID>` for one of its milestones. It refuses, creating nothing, any other scope or one the team no longer has. GitHub and Beads take no scope. Don't invent a branch name: Linear's `gitBranchName` is used when work starts.
-   - **Priority**: leave the tracker's default unless the person or the destination names one, then set it on the new issue with `issues priority <id> <urgent, high, medium, low or none>`. GitHub has no priority.
-5. **Report** each issue's ID, title and Linear or GitHub URL (a Beads issue has no URL), any existing issue you found already covering part of the work, and every assumption the person should confirm.
+   It prints `{ id, url }` (`url` is null in Beads) and uses the tracker's default status.
+   - **Title and body**: a short imperative title; a Markdown body in the quoted heredoc with **Context**, **Goal**, **Acceptance criteria** (a checklist), **Out of scope**, **Verification** and, when there are any, **Checks for the person**.
+   - **Blockers**: `--blocked-by <id>` for each issue that must finish first, recorded as the tracker's own relation so `issues show` lists it; no "Blocked by" lines in the body.
+   - **Labels**: `--label <name>` only from the labels `issues context` printed (a grouped Linear label is `group > name`); in Beads, only labels the person names. An unknown label or blocker makes `issues create` refuse and create nothing: fix it and rerun.
+   - **Assignee**: `--assign-me` only when the person or destination says the issue is theirs. Beads has no assignees.
+   - **Project and milestone** (Linear only): `--scope project:<project ID>` or `project:<project ID>:<milestone ID>`, from `issues scopes`, when the person or destination names one; any other scope is refused. Don't invent a branch name: Linear's `gitBranchName` is used when work starts.
+   - **Priority**: only when the person or destination names one, set it afterwards with `issues priority <id> <urgent|high|medium|low|none>`. GitHub has no priority.
+5. **Report** each issue's ID, title and URL (Beads has none), any existing issue already covering part of the work, and every assumption the person should confirm.
