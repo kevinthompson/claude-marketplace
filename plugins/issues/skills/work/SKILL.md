@@ -19,7 +19,7 @@ Read a file in this skill's base directory only when its case comes up:
 
 - `issues show <id> --json` (holds the comments, the first 100 oldest first, for Linear and GitHub; for GitHub also `pullRequests`);
 - one shell command: `git worktree list | head -1; git log --oneline origin/main..HEAD; git diff --stat origin/main...HEAD`, plus `git status --porcelain` unless the folder is under five minutes old (`[ -n "$(find . -maxdepth 0 -mmin -5)" ]`);
-- for Linear, `gh pr view --json number,state,url,isDraft,reviewDecision,headRefName` and `gh pr checks`, which fail harmlessly without a pull request.
+- for Linear, `gh pr view --json number,state,url,isDraft,reviewDecision,headRefName` and `gh pr checks || true`, which print `no pull requests found` without a pull request.
 
 Read the full diff, review comments or code only once the work needs them.
 
