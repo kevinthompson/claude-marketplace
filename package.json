@@ -8,7 +8,7 @@
   },
   "devDependencies": {
     "esbuild": "0.28.2",
-    "issues-cli": "github:kevinthompson/issues-cli#v1.4.1",
+    "issues-cli": "github:kevinthompson/issues-cli#v1.7.0",
     "simple-git-hooks": "2.14.0"
   },
   "simple-git-hooks": {

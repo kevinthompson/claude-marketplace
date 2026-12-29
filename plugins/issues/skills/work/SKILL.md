@@ -6,7 +6,7 @@ argument-hint: <issue ID or Linear URL>
 
 Work the issue named in `$ARGUMENTS` or the conversation until it is done, or until it needs a decision only the person can make. Work it in this session; never open a worktree for it.
 
-If `command -v issues` fails, tell the person to enable the `issues@kevinthompson` plugin, which bundles the CLI, or run `npm install -g github:kevinthompson/issues-cli#v1.4.1`, and stop.
+If `command -v issues` fails, tell the person to enable the `issues@kevinthompson` plugin, which bundles the CLI, or run `npm install -g github:kevinthompson/issues-cli#v1.7.0`, and stop.
 
 Read a file in this skill's base directory only when its case comes up:
 
