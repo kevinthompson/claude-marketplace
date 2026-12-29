@@ -28,7 +28,7 @@ Bring the issues named in `$ARGUMENTS`, or picked as below, up to the bar `/issu
    - **Duplicates**: search the tracker's other unfinished issues for the same work with `issues search <words>`, trying the words another issue might use for it too. If one exists, recommend which to keep and cancel the other with a link to it.
    - **Stale context**: check that every file, function, command and issue ID it names still exists, and find where moved ones went.
 
-   Report what you found in a few sentences before going on. When you recommend canceling, ask with AskUserQuestion whether to cancel the issue or keep it, putting the evidence in the canceling option's `preview`. If they cancel it, go to **Canceling** in step 8; otherwise go on.
+   Report what you found in a few sentences in your response text before going on. When you recommend canceling, include the evidence there, then ask with AskUserQuestion whether to cancel the issue or keep it, in one line that names only the issue (for example "Cancel <issue ID>?"), with short option labels. Don't repeat or summarize the evidence anywhere in the dialog: not in the question, the option descriptions or a `preview`. If they cancel it, go to **Canceling** in step 8; otherwise go on.
 
 5. **Settle what only the person can.** When the issue waits on a decision, content, or intent the code can't answer, interview the person now with focused multiple-choice questions (AskUserQuestion), a round at a time, until the issue can be written. Never invent creative or product content; when the person wants to leave it for later, name what's missing in the issue.
 
