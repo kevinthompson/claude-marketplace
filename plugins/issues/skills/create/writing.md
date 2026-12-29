@@ -11,9 +11,17 @@ The person settles what the work is and why; you supply everything findable. Don
 2. **Do the legwork** in as few turns as you can, as parallel tool calls, skipping what the session already read:
    - the repository's guide (`AGENTS.md` or `CLAUDE.md`), for what it lets an agent check;
    - the code the work touches, so Context names real files, functions and earlier decisions;
-   - similar issues: link related ones by ID, and when one already covers the work, report it instead of filing a duplicate. Search other words for the work with `issues search <words>`, which covers triage and backlog too;
+   - similar issues: link related ones by ID, and handle one that covers the same work as **Work that already has an issue** says. Search other words for the work with `issues search <words>`, which covers triage and backlog too;
    - Verification commands from the repository's Makefile, scripts or README, checking each exists;
    - which issues must finish first, including ones you are creating now.
+
+   **Work that already has an issue.** Read a likely match in full with `issues show <id> --json`, comments included (for Beads, `bd -C <main checkout> comments <id> --json` prints them), then:
+   - **An unfinished issue clearly covers the same work**: file nothing for it and don't ask. Post whatever the person said that its body and comments don't as one comment, with `issues comment <id> --body-file - <<'EOF'`; when there is nothing new, post no comment. Leave its body and status alone.
+   - **It covers only part of the work**: do the same for that part, then file the rest as its own issue that refers to the existing one by ID, blocked by it only when the rest can't start until it finishes.
+   - **You can't tell whether it is the same work** after reading it: ask the person, naming the issue's ID and title and what makes it unclear. This is the only case to ask about.
+   - **The matching issue is finished** (done or canceled): never reopen it or comment on it. File the new work as its own issue that refers to it by ID.
+   - When splitting an issue, the issue being split is not a match for its own slices.
+
 3. **Write each issue.** It is finished when:
    - every acceptance criterion and Verification step is something an agent may run or observe under the guide: a test, a command's output, or named behavior in the running program when the guide allows trying it;
    - checks only the person can make go in a **Checks for the person** section as a plain list without checkboxes, never among criteria or Verification; omit the section when there are none;
@@ -43,4 +51,4 @@ The person settles what the work is and why; you supply everything findable. Don
    - **Assignee**: `--assign-me` only when the person or destination says the issue is theirs. Beads has no assignees.
    - **Project and milestone** (Linear only): `--scope project:<project ID>` or `project:<project ID>:<milestone ID>`, from `issues scopes`, when the person or destination names one; any other scope is refused. Don't invent a branch name: Linear's `gitBranchName` is used when work starts.
    - **Priority**: only when the person or destination names one, set it afterwards with `issues priority <id> <urgent|high|medium|low|none>`. GitHub has no priority.
-5. **Report** each issue's ID, title and URL (Beads has none), any existing issue already covering part of the work, and every assumption the person should confirm.
+5. **Report** each issue's ID, title and URL (Beads has none), and every assumption the person should confirm. For each existing issue that covers some or all of the work, report its ID, title, URL and status, and what the comment added or that nothing was new, so the person can ask for a separate issue instead.
